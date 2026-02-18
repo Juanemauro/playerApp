@@ -1,0 +1,28 @@
+# --- ANGULAR (Front-end) ---
+**/node_modules/
+**/dist/
+**/.angular/
+**/tmp/
+**/npm-debug.log*
+**/package-lock.json
+
+# --- SPRING BOOT (Back-end) ---
+**/target/
+**/.mvn/
+**/mvnw
+**/mvnw.cmd
+**/*.class
+**/*.jar
+**/*.war
+
+# --- IDEs & EDITORS ---
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+
+# --- SYSTEM FILES ---
+.DS_Store
+Thumbs.db

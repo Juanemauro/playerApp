@@ -1,0 +1,184 @@
+databaseChangeLog:
+  - logicalFilePath: changelog-football-v1
+
+  # --- TABLA LEAGUE ---
+  - changeSet:
+      id: create-table-league
+      comment: Adds table league
+      author: juan
+      changes:
+        - createTable:
+            tableName: league
+            columns:
+              - column:
+                  constraints:
+                    primaryKey: true
+                    name: PK_league
+                    nullable: false
+                  name: id
+                  type: int
+                  autoIncrement: true
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: varchar(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: team_count
+                  type: int
+              - column:
+                  constraints:
+                    nullable: false
+                  name: foundation_year
+                  type: int
+              - column:
+                  constraints:
+                    nullable: false
+                  name: category_count
+                  type: int
+              - column:
+                  constraints:
+                    nullable: false
+                  name: country
+                  type: varchar(100)
+
+  # --- TABLA TEAM ---
+  - changeSet:
+      id: create-table-team
+      comment: Adds table team
+      author: juan
+      changes:
+        - createTable:
+            tableName: team
+            columns:
+              - column:
+                  constraints:
+                    primaryKey: true
+                    name: PK_team
+                    nullable: false
+                  name: id
+                  type: int
+                  autoIncrement: true
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: varchar(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: foundation_year
+                  type: int
+              - column:
+                  constraints:
+                    nullable: false
+                  name: country
+                  type: varchar(100)
+              - column:
+                  name: id_league
+                  type: int
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: team
+            baseColumnNames: id_league
+            referencedTableName: league
+            referencedColumnNames: id
+            constraintName: FK_team_league
+
+  # --- TABLA PLAYER ---
+  - changeSet:
+      id: create-table-player
+      comment: Adds table player
+      author: juan
+      changes:
+        - createTable:
+            tableName: player
+            columns:
+              - column:
+                  constraints:
+                    primaryKey: true
+                    name: PK_player
+                    nullable: false
+                  name: id
+                  type: int
+                  autoIncrement: true
+              - column:
+                  name: first_name
+                  type: varchar(255)
+              - column:
+                  name: last_name
+                  type: varchar(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: jersey_number
+                  type: int
+              - column:
+                  name: country
+                  type: varchar(255)
+              - column:
+                  name: team_id
+                  type: int
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: player
+            baseColumnNames: team_id
+            referencedTableName: team
+            referencedColumnNames: id
+            constraintName: FK_player_team
+
+  # --- CARGA DE DATOS (INSERTS) ---
+  - changeSet:
+      id: seed-initial-data
+      comment: Inserts initial data for leagues, teams and players
+      author: juan
+      changes:
+        # Ligas
+        - insert:
+            tableName: league
+            columns:
+              - column: { name: id, value: 1 }
+              - column: { name: name, value: "Liga Profesional de Fútbol" }
+              - column: { name: team_count, value: 28 }
+              - column: { name: foundation_year, value: 1891 }
+              - column: { name: category_count, value: 5 }
+              - column: { name: country, value: "Argentina" }
+        - insert:
+            tableName: league
+            columns:
+              - column: { name: id, value: 3 }
+              - column: { name: name, value: "La Liga" }
+              - column: { name: team_count, value: 20 }
+              - column: { name: foundation_year, value: 1929 }
+              - column: { name: category_count, value: 5 }
+              - column: { name: country, value: "España" }
+        # Equipos
+        - insert:
+            tableName: team
+            columns:
+              - column: { name: id, value: 1 }
+              - column: { name: name, value: "FC Barcelona" }
+              - column: { name: foundation_year, value: 1899 }
+              - column: { name: country, value: "España" }
+              - column: { name: id_league, value: 3 }
+        - insert:
+            tableName: team
+            columns:
+              - column: { name: id, value: 4 }
+              - column: { name: name, value: "Boca Juniors" }
+              - column: { name: foundation_year, value: 1905 }
+              - column: { name: country, value: "Argentina" }
+              - column: { name: id_league, value: 1 }
+        # Jugadores
+        - insert:
+            tableName: player
+            columns:
+              - column: { name: first_name, value: "Lionel" }
+              - column: { name: last_name, value: "Messi" }
+              - column: { name: jersey_number, value: 10 }
+              - column: { name: country, value: "Argentina" }
+              - column: { name: team_id, value: 4 }
